@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancel Subscription - EvoForge AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        nav {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Content Sections */
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h2 {
+            color: var(--text-main);
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2::before {
+            content: "";
+            display: block;
+            width: 8px;
+            height: 24px;
+            background-color: var(--primary);
+            border-radius: 4px;
+        }
+
+        .step-list {
+            list-style: none;
+            counter-reset: my-awesome-counter;
+        }
+
+        .step-list li {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 15px;
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .step-list li::before {
+            counter-increment: my-awesome-counter;
+            content: counter(my-awesome-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 28px;
+            height: 28px;
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Form Section */
+        .form-section {
+            background-color: rgba(30, 41, 59, 0.6);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 60px;
+        }
+
+        .form-section h2 {
+            color: var(--text-main);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .form-section p.desc {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .form-group p.field-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 16px;
+        }
+        
+        select.form-control option {
+            background-color: var(--bg-card);
+            color: #fff;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 30px;
+            background: rgba(239, 68, 68, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--danger);
+        }
+
+        .checkbox-group input {
+            margin-top: 4px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--danger);
+        }
+
+        .checkbox-group label {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            background-color: var(--danger);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--danger-hover);
+            transform: translateY(-2px);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 60px;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 15px;
+        }
+
+        .faq-item h4 {
+            color: #818cf8;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .faq-item p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="container">
+        <nav>
+            <a href="index.html" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                EvoForge AI
+            </a>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Support</a>
+                <a href="#">Terms</a>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Subscription Cancellation Support</h1>
+            <p>Learn how to manage or cancel your auto-renewal subscription. You can cancel your EvoForge AI Pro subscription at any time. Once cancelled, your premium features will remain active until the end of your current billing cycle, and you will not be charged again.</p>
+        </div>
+
+        <!-- Automatic Cancellation Methods -->
+        <div class="methods-grid">
+            <!-- Method 1 -->
+            <div class="card">
+                <h2>Cancel inside EvoForge AI</h2>
+                <ul class="step-list">
+                    <li>Open the <strong>EvoForge AI</strong> app on your Android device.</li>
+                    <li>Tap on the <strong>"Profile"</strong> tab or go to the <strong>"Settings"</strong> menu.</li>
+                    <li>Select <strong>"Payment Details"</strong> or <strong>"Manage Subscription"</strong>.</li>
+                    <li>Tap the <strong>"Cancel Subscription"</strong> button.</li>
+                    <li>Confirm your cancellation. A message will confirm that auto-renew is now turned off.</li>
+                </ul>
+            </div>
+
+            <!-- Method 2 -->
+            <div class="card">
+                <h2>Cancel via Google Play Store</h2>
+                <ul class="step-list">
+                    <li>Open the <strong>Google Play Store</strong> app on your Android device.</li>
+                    <li>Tap your Profile icon/avatar in the top-right corner.</li>
+                    <li>Select <strong>"Payments & Subscriptions"</strong> and then tap <strong>"Subscriptions"</strong>.</li>
+                    <li>Find and select <strong>"EvoForge AI"</strong> (or HabitFlow Pro) from the list.</li>
+                    <li>Tap <strong>"Cancel Subscription"</strong> at the bottom and follow the on-screen prompts to confirm.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Manual Web Form -->
+        <div class="form-section">
+            <h2>Submit Cancellation Request Online</h2>
+            <p class="desc">If you cannot access the app or the Google Play Store, submit this request. Our support team will process your subscription cancellation manually.</p>
+
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Form submitted successfully. Support will contact you shortly.');">
+                
+                <div class="form-group">
+                    <label for="email">App Registered Email</label>
+                    <p class="field-desc">The email associated with your EvoForge AI account.</p>
+                    <input type="email" id="email" class="form-control" placeholder="yourname@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="gpa">Google Play Order ID (GPA)</label>
+                    <p class="field-desc">The GPA code from your original purchase receipt.</p>
+                    <input type="text" id="gpa" class="form-control" placeholder="GPA.XXXX-XXXX-XXXX-XXXXX" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reason">Reason for leaving</label>
+                    <select id="reason" class="form-control" required>
+                        <option value="" disabled selected>Select a reason...</option>
+                        <option value="difficult">App is too difficult to use</option>
+                        <option value="technical">Technical issues/crashes</option>
+                        <option value="upgrade">Upgraded to a different plan</option>
+                        <option value="price">Price is too high</option>
+                        <option value="other">Other / Personal reasons</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="confirm" required>
+                    <label for="confirm">I understand that my premium access will end on my next billing date and no further automatic payments will be charged.</label>
+                </div>
+
+                <button type="submit" class="btn-submit">Process Cancellation Request</button>
+            </form>
+        </div>
+
+        <!-- FAQs -->
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <h4>Will I get a refund if I cancel early?</h4>
+                <p>Cancellation stops future billing. We do not offer partial refunds for the remaining days of your current billing period. However, you will have full access to all Pro features until your current cycle ends.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>What happens after my subscription ends?</h4>
+                <p>Your account will automatically downgrade to the Free Plan. All your habit streak data and calendar history will remain safe, but locked Pro features (such as custom AI recipes and premium fitness plans) will be locked again.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Can I re-subscribe later?</h4>
+                <p>Yes! You can re-subscribe at any time directly through the app or by visiting the premium plans page.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 EvoForge AI team. All rights reserved.</p>
+        <div style="margin-top: 10px;">
+            <a href="#">Privacy Policy</a> | 
+            <a href="#">Terms & Conditions</a> | 
+            <a href="mailto:evoforgeai.support@gmail.com">Contact Support</a>
+        </div>
+    </footer>
+
+</body>
+</html>
